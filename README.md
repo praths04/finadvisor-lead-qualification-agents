@@ -2,6 +2,18 @@
 
 A multi-agent pipeline that helps licensed financial advisors work a pool of health-insurance leads end to end: interpreting lead signals, tiering and prioritizing leads, drafting a compliant first outreach email, and handling the lead's reply. Hard regulatory guardrails (no pricing, no medical claims, no Medicare misadvising, no high-pressure tactics) are enforced at every step where a message could go out.
 
+## Where to find what
+
+| If you want to... | Open |
+|---|---|
+| Read the full write-up: architecture, results, red-team findings, cost analysis, limitations | `FinAdvisor_Phase2_Final_Report.pdf` |
+| See the code and its saved outputs: four agents, orchestrator, end-to-end tests, synthetic test runner, LLM judge | `finadvisor_pipeline.ipynb` |
+| See how each agent's prompt evolved and which failure each version fixed | `PVC_Log.md` |
+| Inspect the lead data | `FinAdvisor_Lead_Pool_Raw.xlsx` (502 synthetic leads) |
+| Inspect the test cases and results | `synthetic_tests_agent4.json` (50 reply cases), `synthetic_test_results.csv` |
+| Inspect the judge scores | `judge_consistency_runs.csv` (all 30 judged runs), `judge_consistency_per_case.csv` (per-case summary), `judge_raw_outputs.json` (raw judge reasoning) |
+
+The notebook keeps its outputs, so every result can be read on GitHub without running anything.
 
 ## Pipeline
 
@@ -54,7 +66,7 @@ Hanna Teshome, Prathiba Reddy, Melody Borg
 
 ## Setup
 
-1. Install dependencies: `pip install -r requirements.txt`
+1. Install dependencies: `pip install anthropic pandas openpyxl`
 2. Set your key as an environment variable: `ANTHROPIC_API_KEY`. Never commit it.
 3. Run the notebook.
 
